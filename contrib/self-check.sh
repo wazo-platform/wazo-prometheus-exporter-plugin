@@ -3,6 +3,7 @@
 hostname="${1:-localhost}"
 
 METRICS=$(cat <<- EOV
+    /agentd/1.0/metrics
     /amid/1.0/metrics
     /asterisk/metrics
     /auth/0.1/metrics
@@ -15,8 +16,8 @@ METRICS=$(cat <<- EOV
     /node/metrics
     /phoned/0.1/metrics
     /postgresql/metrics
+    /process/metrics
     /rabbitmq/metrics
-    /sysconfd/metrics
     /sysconfd/metrics
     /webhookd/1.0/metrics
 EOV
