@@ -23,16 +23,18 @@ METRICS=$(cat <<- EOV
 EOV
 )
 
+max_attempts=10
+
 result=0
 for metric in $METRICS; do
     url="http://${hostname}:6387${metric}"
-    for i in {1..60}; do
+    for ((i = 1; i <= max_attempts; i++)); do
         if curl -skf -o /dev/null "$url"; then
             echo "${url} OK"
             break
         else
             echo "${url} FAIL"
-            if [ "${i}" -eq "10" ]; then
+            if [ "${i}" -eq "${max_attempts}" ]; then
                 result=1
                 break
             fi
