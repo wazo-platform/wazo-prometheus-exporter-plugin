@@ -8,8 +8,11 @@ disabled by default; this plugin enables it, and adds the one of wazo-sysconfd.
 
 ## Installation
 
+Install it from the plugin market (`official/wazo-prometheus-exporter`), or
+from git:
+
 ```sh
-wazo-plugind-cli -c "install git https://github.com/wazo-platform/wazo-prometheus-exporter-plugin"
+wazo-plugind-cli install git https://github.com/wazo-platform/wazo-prometheus-exporter-plugin
 ```
 
 ## Metrics endpoints
