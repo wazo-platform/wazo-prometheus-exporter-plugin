@@ -23,6 +23,9 @@ wazo-plugind-cli install git https://github.com/wazo-platform/wazo-prometheus-ex
 
 - asterisk `/asterisk/metrics`
 - nginx `/nginx/metrics`
+- node `/node/metrics`
+- postgresql `/postgresql/metrics`
+- process `/process/metrics`
 - rabbitmq `/rabbitmq/metrics`
 - wazo-agentd `/agentd/1.0/metrics`
 - wazo-amid `/amid/1.0/metrics`
