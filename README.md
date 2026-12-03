@@ -1,11 +1,18 @@
 # wazo-prometheus-exporter-plugin
 
-Adds `/metrics` to the wazo-auth service as well as Asterisk and Nginx
+Exposes the Prometheus metrics of a Wazo stack on port 6387: the Wazo services,
+Asterisk, Nginx, PostgreSQL, RabbitMQ, the host (node exporter) and its processes.
+
+Requires Wazo 26.12 or later. The Wazo services ship their own `metrics` plugin,
+disabled by default; this plugin enables it, and adds the one of wazo-sysconfd.
 
 ## Installation
 
+Install it from the plugin market (`official/wazo-prometheus-exporter`), or
+from git:
+
 ```sh
-wazo-plugind-cli -c "install git https://github.com/wazo-platform/wazo-prometheus-exporter-plugin"
+wazo-plugind-cli install git https://github.com/wazo-platform/wazo-prometheus-exporter-plugin
 ```
 
 ## Metrics endpoints
@@ -16,6 +23,9 @@ wazo-plugind-cli -c "install git https://github.com/wazo-platform/wazo-prometheu
 
 - asterisk `/asterisk/metrics`
 - nginx `/nginx/metrics`
+- node `/node/metrics`
+- postgresql `/postgresql/metrics`
+- process `/process/metrics`
 - rabbitmq `/rabbitmq/metrics`
 - wazo-agentd `/agentd/1.0/metrics`
 - wazo-amid `/amid/1.0/metrics`
