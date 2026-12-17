@@ -12,6 +12,7 @@ process_names:
     - wazo-calld
     - wazo-chatd
     - wazo-confd
+    - wazo-confgend
     - wazo-dird
     - wazo-dxtora
     - wazo-phoned
@@ -25,6 +26,7 @@ process_names:
   - name: wazo-sysconfd
     cmdline:
     - '^gunicorn: .* \[sysconfd(-api)?\]'
+  # Wazo 26.12 still runs it with twistd3
   - name: wazo-confgend
     cmdline:
     - --python=/usr/bin/wazo-confgend
